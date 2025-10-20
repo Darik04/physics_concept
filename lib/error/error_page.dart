@@ -34,7 +34,7 @@ class _ErrorPageState extends State<ErrorPage>
     return Scaffold(
       appBar: AppBar(
         elevation: 1,
-        title: Text("Error Analysis"),
+        title: Text("Анализ ошибок"),
         actions: <Widget>[],
       ),
       body: Container(

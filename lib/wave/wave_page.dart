@@ -17,8 +17,8 @@ class WavePage extends StatefulWidget {
 class _WavePageState extends State<WavePage>
     with SingleTickerProviderStateMixin {
   static final _wave1 = Wave(
-    title: "Sinusoidal Wave travelling in forward direction with 0° phase",
-    description: "- sign indicates wave moving forward",
+    title: "Синусоидальная волна, распространяющаяся в прямом направлении с фазой 0°",
+    description: "- знак указывает на движение волны вперед",
     amplitude: 50,
     wavelength: 100,
     frequency: 1000,
@@ -26,8 +26,8 @@ class _WavePageState extends State<WavePage>
     color: Colors.red,
   );
   static final _wave1b = Wave(
-    title: "Sinusoidal Wave travelling in forward direction with 180° phase",
-    description: "Notice how change of phase causes wave change",
+    title: "Синусоидальная волна, распространяющаяся в прямом направлении с фазой 180°",
+    description: "Обратите внимание, как изменение фазы вызывает изменение волны.",
     amplitude: 50,
     wavelength: 100,
     frequency: 1000,
@@ -35,8 +35,8 @@ class _WavePageState extends State<WavePage>
     color: Colors.blue,
   );
   static final _wave1a = Wave(
-    title: "Sinusoidal Wave travelling in backward direction",
-    description: "+ sign indicated wave moves backward",
+    title: "Синусоидальная волна, движущаяся в обратном направлении",
+    description: "Знак + указывает на то, что волна движется назад.",
     amplitude: 50,
     wavelength: 100,
     frequency: 1000,
@@ -45,10 +45,10 @@ class _WavePageState extends State<WavePage>
     forward: false,
   );
   static final _wave2 = Wave(
-    title: "Sinusoidal Wave travelling in forward direction",
+    title: "Синусоидальная волна, движущаяся в прямом направлении",
     description:
-        "Notice how decreasing of wavelength but frequency fixed causes wave to slow down\n"
-        "Increasing Amplitude causes wave to stretch vertically",
+        "Обратите внимание, как уменьшение длины волны при фиксированной частоте приводит к замедлению волны.\n"
+        "Увеличение амплитуды приводит к тому, что волна растягивается вертикально.",
     amplitude: 80,
     wavelength: 70,
     frequency: 1000,
@@ -58,9 +58,9 @@ class _WavePageState extends State<WavePage>
   final list = [_wave1, _wave1b, _wave2, _wave1a];
   final overlap1 = OverlappingWaves(
     list: [_wave1, _wave2],
-    title: "Different wavelength waves",
+    title: "Волны разной длины",
     description:
-        "A better visual representation of two waves with different wavelength, amplitude but same frequency",
+        "Лучшее визуальное представление двух волн с разной длиной волны, амплитудой, но одинаковой частотой",
   );
   final overlap2 = OverlappingWaves(
     list: [
@@ -70,8 +70,8 @@ class _WavePageState extends State<WavePage>
         ..color = Colors.blue
         ..forward = true
     ],
-    title: "Out of phase waves",
-    description: "Same two waves just one of them is 180° out of phase",
+    title: "Противофазные волны",
+    description: "Те же две волны, только одна из них сдвинута по фазе на 180°",
   );
 
   final superImpose1 = SuperImposeWaves(
@@ -80,9 +80,9 @@ class _WavePageState extends State<WavePage>
       _wave1a.copyWith(
           amplitude: 80, color: Colors.black54, phase: 0, width: 2),
     ],
-    title: "Superimposition of waves",
+    title: "Наложение волн",
     description:
-        "Showing the superimposition of two identical waves with different amplitudes",
+        "Демонстрация наложения двух одинаковых волн с разными амплитудами",
   );
 
   final superImpose2 = SuperImposeWaves(
@@ -90,18 +90,18 @@ class _WavePageState extends State<WavePage>
       _wave1.copyWith(color: Colors.grey[500], width: 2),
       _wave1a.copyWith(color: Colors.black54, forward: false, width: 2),
     ],
-    title: "Stationary waves",
+    title: "Стоячие волны",
     description:
-        "Two identical waves travelling in opposite direction give rise to stationary waves. Note these wave do not propogate. See the nodes and antinodes.",
+        "Две одинаковые волны, движущиеся в противоположных направлениях, порождают стоячие волны. Обратите внимание, что эти волны не распространяются. См. узлы и пучности.",
   );
   final superImpose3 = SuperImposeWaves(
     list: [
       _wave1.copyWith(color: Colors.grey[500], width: 2,frequency: 1000,wavelength: 108),
       _wave1.copyWith(color: Colors.black54, width: 2, frequency: 1080,wavelength: 100),
     ],
-    title: "Beat Frequency in Sound Waves",
+    title: "Частота биений в звуковых волнах",
     description:
-        "Two sound waves travelling in same direction, same amplitudes but different frequencies give rise to phenomenon known as Beats.",
+        "Две звуковые волны, распространяющиеся в одном направлении, имеющие одинаковую амплитуду, но разные частоты, порождают явление, известное как биения.",
   );
   AnimationController _controller;
 
@@ -128,14 +128,14 @@ class _WavePageState extends State<WavePage>
     return Scaffold(
       appBar: AppBar(
         elevation: 1,
-        title: Text("Wave Motion for IIT-JEE by Ayush P Gupta"),
+        title: Text("Волновое Движение"),
         actions: <Widget>[
           Container(
             margin: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             child: AnimatedBuilder(
               animation: _controller,
               builder: (context, _) => Text(
-                "t = ${_controller.value.toStringAsFixed(0)} sec",
+                "t = ${_controller.value.toStringAsFixed(0)} сек",
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -158,7 +158,7 @@ class _WavePageState extends State<WavePage>
                   child: AnimatedBuilder(
                     animation: _controller,
                     builder: (context, _) => Text(
-                      "A=Amplitude λ=Wavelength f=Frequency Φ=Phase\n"
+                      "A=Амплитуда λ=Длина волны f=Частота Φ=Фаза\n"
                       "y=Asin(kx-wt+Φ)\n"
                       "k=2π/λ  w=2πf",
                       style: TextStyle(
@@ -218,11 +218,11 @@ class _WavePageState extends State<WavePage>
             Positioned(
               right: 12,
               top: 4,
-              child: RaisedButton(
-                elevation: 1,
-                focusElevation: 1,
-                highlightElevation: 1,
-                hoverElevation: 1,
+              child: ElevatedButton(
+                // elevation: 1,
+                // focusElevation: 1,
+                // highlightElevation: 1,
+                // hoverElevation: 1,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
@@ -233,7 +233,7 @@ class _WavePageState extends State<WavePage>
                     SizedBox(
                       width: 4,
                     ),
-                    Text(_controller.isAnimating ? "PAUSE" : "PLAY")
+                    Text(_controller.isAnimating ? "ПАУЗА" : "ЗАПУСК")
                   ],
                 ),
                 onPressed: () {

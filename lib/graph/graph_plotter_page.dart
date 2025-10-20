@@ -13,7 +13,7 @@ class GraphPlotterPage extends StatefulWidget {
 
 class _GraphPlotterPageState extends State<GraphPlotterPage> {
   double scaleFactor = 35;
-  final graphs = <Graph>[];
+  List<Graph> graphs = <Graph>[];
 
   @override
   void initState() {
@@ -33,7 +33,7 @@ class _GraphPlotterPageState extends State<GraphPlotterPage> {
     return Scaffold(
       appBar: AppBar(
         elevation: 1,
-        title: Text("Graph Plotter"),
+        title: Text("Строитель графиков(Graph Plotter)"),
         actions: <Widget>[],
       ),
       body: Container(
@@ -69,8 +69,8 @@ class _GraphPlotterPageState extends State<GraphPlotterPage> {
                     SizedBox(
                       height: 16,
                     ),
-                    RaisedButton(
-                      child: Text('+ ADD MORE'),
+                    ElevatedButton(
+                      child: Text('+ Добавить еще'),
                       onPressed: () {
                         setState(() {
                           graphs.add(
@@ -83,6 +83,13 @@ class _GraphPlotterPageState extends State<GraphPlotterPage> {
                           );
                         });
                       },
+                    ),
+                    SizedBox(
+                      height: 16,
+                    ),
+                    ElevatedButton(
+                      child: Text('Обновить'),
+                      onPressed: updateGraphs
                     )
                   ],
                 ),
@@ -121,12 +128,32 @@ class _GraphPlotterPageState extends State<GraphPlotterPage> {
     );
   }
 
-  void onChange(Graph graph) {
+  void onChange(Graph graph, {bool isColor}) {
     final index = graphs.indexOf(graph);
 
     graphs.remove(graph);
     setState(() {
       graphs.insert(index, graph);
+    });
+
+    if(isColor == true){
+      updateGraphs();
+    }
+  }
+
+
+  void updateGraphs() {
+    setState(() {
+      List<Graph> newGraphs = [];
+      for (var element in graphs) {
+        newGraphs.add(Graph(
+          id: Uuid().v1(),
+          color: element.color,
+          function: element.function,
+          isVisible: element.isVisible
+        ));
+      }
+      graphs = newGraphs;
     });
   }
 }

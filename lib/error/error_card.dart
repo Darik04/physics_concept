@@ -52,7 +52,7 @@ class _ErrorCardState extends State<ErrorCard>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(
-            "Difference between Areas of Donut by two Formulae",
+            "Разница между площадями пончика по двум формулам",
             textAlign: TextAlign.start,
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
@@ -60,10 +60,10 @@ class _ErrorCardState extends State<ErrorCard>
             height: 8,
           ),
           Text(
-            "Here we are calculating the difference between Areas of Donut given by two formulae.\n"
-            "A₁ is the correct formula to calculate area.\n"
-            "A₂ is the formula that we use while calculating elemental area.\n\n"
-            "We are trying to prove that why A₂ holds good when R₂ - R₁ or difference between two radii is very very small.",
+            "Здесь мы вычисляем разницу между площадями пончика, заданную двумя формулами.\n"
+            "A₁ - это правильная формула для расчета площади.\n"
+            "A₂ - это формула, которую мы используем при расчете элементарной площади.\n\n"
+            "Мы пытаемся доказать, почему A₂ остается в силе, когда R₂ - R₁ или разница между двумя радиусами очень-очень мала",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
@@ -99,8 +99,8 @@ class _ErrorCardState extends State<ErrorCard>
             height: 16,
           ),
           Text(
-            "With the decrease of difference between two radii, both the area formula gives similar result."
-            "\nHence the formula we use for elemental ring area calculation holds good.",
+            "При уменьшении разницы между двумя радиусами обе формулы площади дают одинаковый результат."
+            "Следовательно, формула, которую мы используем для расчета площади элементарного кольца, остается в силе",
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,

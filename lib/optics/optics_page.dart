@@ -34,7 +34,7 @@ class _OpticsPageState extends State<OpticsPage>
     return Scaffold(
       appBar: AppBar(
         elevation: 1,
-        title: Text("Optics: Convex Lens Ray Diagram"),
+        title: Text("Оптика: диаграмма лучей выпуклой линзы"),
         actions: <Widget>[],
       ),
       body: Container(
@@ -50,8 +50,8 @@ class _OpticsPageState extends State<OpticsPage>
                   child: AnimatedBuilder(
                     animation: _controller,
                     builder: (context, _) => Text(
-                      "u = Object Distance v = Image Distance\n"
-                      "f = Focal Length of Lens",
+                      "u = Расстояние до объекта v = Расстояние до изображения\n"
+                      "f = фокусное расстояние объектива",
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.black54,
@@ -62,9 +62,9 @@ class _OpticsPageState extends State<OpticsPage>
                     ),
                   ),
                 ),
-                RayDiagram("Object Ray Diagram of Simple Convex Lens"),
+                RayDiagram("Диаграмма лучей предмета простой выпуклой линзы"),
                 RayDiagram(
-                  "Object Ray Diagram of Simple Concave Lens",
+                  "Диаграмма лучей объекта простой вогнутой линзы",
                   f: -100,
                 ),
                 AboutWidget(),

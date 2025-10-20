@@ -15,7 +15,7 @@ class _HomePageState extends State<HomePage> {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              "Physics Concepts by Ayush P Gupta",
+              "Физика Концепции",
             ),
             elevation: 1,
             centerTitle: true,
@@ -30,23 +30,23 @@ class _HomePageState extends State<HomePage> {
                   mainAxisSpacing: 8),
               children: <Widget>[
                 ModuleCard(
-                  "Wave Motion",
-                  "Describes different wave forms, superimposition of waves, stationary waves etc",
+                  "Волновое Движение",
+                  "Описывает различные формы волн, наложение волн, стоячие волны и т. д.",
                   onWaveTap,
                 ),
                 ModuleCard(
-                  "Ray Optics",
-                  "Real-Time visualisation of Lens Formula, Mirror Formula etc",
+                  "Лучевая Оптика",
+                  "Визуализация в реальном времени формулы линзы, формулы зеркала и т. д.",
                   onOpticsTap,
                 ),
                 ModuleCard(
-                  "Error Analysis",
-                  "Study the concepts of errors, their impact, comparisons etc",
+                  "Анализ ошибок",
+                  "Изучите концепции ошибок, их влияние, сравнения и т. д.",
                   onErrorTap,
                 ),
                 ModuleCard(
-                  "Graph Plotter",
-                  "Plot the polynomials to understand graphs visually",
+                  "Строитель графиков(Graph Plotter)",
+                  "Постройка полиномиальных функций, чтобы понять их визуально",
                   onPlotterTap,
                 )
               ],

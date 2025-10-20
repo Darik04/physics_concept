@@ -46,7 +46,7 @@ class ModuleCard extends StatelessWidget {
               ),
               Text(
                 description,
-                style: Theme.of(context).textTheme.display1.copyWith(
+                style: Theme.of(context).textTheme.displaySmall.copyWith(
                       fontSize: 14,
                     ),
                 softWrap: true,

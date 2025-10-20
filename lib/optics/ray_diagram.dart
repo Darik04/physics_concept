@@ -78,7 +78,7 @@ class _RayDiagramState extends State<RayDiagram>
             height: 28,
           ),
           Text(
-            "Position of Object (u): ${u.toStringAsFixed(1)}",
+            "Положение/позиция объекта (u): ${u.toStringAsFixed(1)}",
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.black87,

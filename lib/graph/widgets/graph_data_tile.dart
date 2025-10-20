@@ -5,7 +5,7 @@ import 'package:line_awesome_icons/line_awesome_icons.dart';
 
 class GraphDataTile extends StatefulWidget {
   final Graph graph;
-  final void Function(Graph graph) onChange;
+  final void Function(Graph graph, {bool isColor}) onChange;
 
   GraphDataTile(
     this.graph, {
@@ -50,23 +50,25 @@ class _GraphDataTileState extends State<GraphDataTile> {
           onTap: () {
             showDialog(
               context: context,
-              child: AlertDialog(
-                title: const Text('Pick color'),
-                content: SingleChildScrollView(
-                  child: BlockPicker(
-                    pickerColor: graph.color,
-                    onColorChanged: changeColor,
+              builder: (context) {
+                return AlertDialog(
+                  title: const Text('Выберите цвет'),
+                  content: SingleChildScrollView(
+                    child: BlockPicker(
+                      pickerColor: graph.color,
+                      onColorChanged: changeColor,
+                    ),
                   ),
-                ),
-                actions: <Widget>[
-                  FlatButton(
-                    child: const Text('Cancel'),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              ),
+                  actions: <Widget>[
+                    ElevatedButton(
+                      child: const Text('Отмена'),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                  ],
+                );
+              },
             );
           },
         ),
@@ -115,7 +117,7 @@ class _GraphDataTileState extends State<GraphDataTile> {
 
   void changeColor(Color color) {
     graph = graph.copyWith(color: color);
-    widget.onChange(graph);
+    widget.onChange(graph, isColor: true);
     Navigator.pop(context);
   }
 }
